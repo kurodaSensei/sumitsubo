@@ -4,7 +4,7 @@
     "name": "Alfredo Romero"
   },
   "metadata": {
-    "description": "A personal AI framework for web design & development with Claude Code: engineering quality, accessibility, performance and design without AI slop.",
+    "description": "A personal AI framework for web and mobile design & development with Claude Code: engineering quality, accessibility, performance and design without AI slop.",
     "version": "0.7.0"
   },
   "plugins": [
@@ -47,6 +47,20 @@
       "name": "sumi-wordpress",
       "source": "./plugins/sumi-wordpress",
       "description": "Native WordPress block themes (FSE, Gutenberg) with no build step: theme.json as the design system, HTML templates and PHP patterns, custom dynamic blocks (block.json + render.php) with plain-JS editors, core APIs over plugins, performance and token audits.",
+      "version": "0.7.0",
+      "homepage": "https://sumitsubo-docs.vercel.app/en"
+    },
+    {
+      "name": "sumi-mobile",
+      "source": "./plugins/sumi-mobile",
+      "description": "Mobile method for any stack (Flutter, SwiftUI, Jetpack Compose): a shared contract folder, one screen sheet per screen approved before code, a reference platform built first and ported against the same sheet and tests, Maestro flows for end-to-end and parity, and store readiness.",
+      "version": "0.7.0",
+      "homepage": "https://sumitsubo-docs.vercel.app/en"
+    },
+    {
+      "name": "sumi-flutter",
+      "source": "./plugins/sumi-flutter",
+      "description": "Flutter stack pack: core/data/state/ui layers with pure tested logic and state without packages, widget tests over in-memory SQLite, goldens and Maestro, native islands in Kotlin and Swift, permissions, Play and App Store policies and release signing.",
       "version": "0.7.0",
       "homepage": "https://sumitsubo-docs.vercel.app/en"
     },
