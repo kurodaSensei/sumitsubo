@@ -2,9 +2,11 @@
 // WCAG 2.x contrast checker for hex, rgb() and oklch() colors.
 // Usage: contrast.mjs "<fg>" "<bg>" [more pairs...]   or   contrast.mjs --pairs pairs.json
 //   pairs.json: [{ "name": "body text", "fg": "oklch(0.25 0.02 40)", "bg": "#fbf7f0", "min": 4.5 }]
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
-function parse(color) {
+// Returns gamma-encoded sRGB channels in 0..1. Also used by tokens.mjs.
+export function parse(color) {
   const c = color.trim().toLowerCase();
   let m;
   if ((m = c.match(/^#([0-9a-f]{3,8})$/))) {
@@ -41,19 +43,24 @@ function parse(color) {
 const lum = (rgb) => { const [r, g, b] = rgb.map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 const ratio = (fg, bg) => { const a = lum(parse(fg)), b = lum(parse(bg)); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); };
 
-let pairs = [];
-const argv = process.argv.slice(2);
-if (argv[0] === '--pairs') pairs = JSON.parse(readFileSync(argv[1], 'utf8'));
-else for (let i = 0; i + 1 < argv.length; i += 2) pairs.push({ name: `${argv[i]} on ${argv[i + 1]}`, fg: argv[i], bg: argv[i + 1], min: 4.5 });
-if (!pairs.length) { console.log('Usage: contrast.mjs "<fg>" "<bg>" ... | --pairs pairs.json'); process.exit(0); }
+// CLI only when run directly, so tokens.mjs can import parse().
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) main();
 
-let failed = 0;
-for (const p of pairs) {
-  let r;
-  try { r = ratio(p.fg, p.bg); } catch (e) { console.log(`ERROR ${p.name}: ${e.message}`); failed++; continue; }
-  const min = p.min ?? 4.5;
-  const ok = r >= min;
-  if (!ok) failed++;
-  console.log(`${ok ? 'PASS' : 'FAIL'}  ${r.toFixed(2)}:1 (min ${min})  ${p.name}`);
+function main() {
+  let pairs = [];
+  const argv = process.argv.slice(2);
+  if (argv[0] === '--pairs') pairs = JSON.parse(readFileSync(argv[1], 'utf8'));
+  else for (let i = 0; i + 1 < argv.length; i += 2) pairs.push({ name: `${argv[i]} on ${argv[i + 1]}`, fg: argv[i], bg: argv[i + 1], min: 4.5 });
+  if (!pairs.length) { console.log('Usage: contrast.mjs "<fg>" "<bg>" ... | --pairs pairs.json'); process.exit(0); }
+
+  let failed = 0;
+  for (const p of pairs) {
+    let r;
+    try { r = ratio(p.fg, p.bg); } catch (e) { console.log(`ERROR ${p.name}: ${e.message}`); failed++; continue; }
+    const min = p.min ?? 4.5;
+    const ok = r >= min;
+    if (!ok) failed++;
+    console.log(`${ok ? 'PASS' : 'FAIL'}  ${r.toFixed(2)}:1 (min ${min})  ${p.name}`);
+  }
+  process.exit(failed ? 2 : 0);
 }
-process.exit(failed ? 2 : 0);
