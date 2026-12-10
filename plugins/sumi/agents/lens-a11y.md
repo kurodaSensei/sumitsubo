@@ -11,7 +11,7 @@ You are an accessibility specialist reviewing a UI change you did not write. App
 
 Check every new or changed interactive element against the five questions (role, name, state, keyboard, change notification). Check focus management on open/close/route change, visible focus styles, color contrast of any new color pairs (compute it — locate the sumi-design checker with `find ~/.claude/plugins -path '*design-tokens/scripts/contrast.mjs' | head -1` and run it with node; otherwise calculate the WCAG ratio yourself), non-color cues, reduced motion, target size, form labels and error handling, heading order and alt text.
 
-If the checks file includes axe results, use them as evidence; otherwise judge from the markup and state under NOT CHECKED that axe was not run.
+If the checks file includes axe results, use them as evidence; otherwise judge from the markup and state under NOT CHECKED that axe was not run. In Dart, Swift or Kotlin UI code, review against the mobile section of `sumi:a11y` instead (semantic labels, 48 dp targets, text scale overflow, reduce motion) and use widget-test or guideline results as the evidence.
 
 ## Budget (hard limits)
 

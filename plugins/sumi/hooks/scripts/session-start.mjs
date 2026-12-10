@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, existsSync, mkdirSync, writeFileSync } from 
 import { join } from 'node:path';
 import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { readInput, projectRoot, loadConfig, currentBranch } from './lib.mjs';
+import { readInput, projectRoot, loadConfig, currentBranch, platformOf } from './lib.mjs';
 
 // Keep the status line at a path that survives plugin updates (the plugin's own
 // folder changes with every version), so settings can point at it once.
@@ -27,6 +27,9 @@ const branch = currentBranch(root);
 const stack = Array.isArray(config.stack) ? config.stack.join(', ') : String(config.stack ?? '');
 const protectedBranches = config.protectedBranches ?? ['main', 'master'];
 lines.push(`Sumitsubo project. Branch: ${branch ?? 'unknown'}. Stack: ${stack || 'not set'}. Line budget per slice: ${config.lineBudget ?? 400}. Model profile: ${config.modelProfile ?? 'balanced'} (see sumi:model-routing).`);
+if (platformOf(root, config) === 'mobile') {
+  lines.push('Platform: mobile app. Acceptance criteria are the mobile ones in sumi:a11y and sumi:performance (Semantics/TalkBack/VoiceOver, 48 dp targets, 130 % system text, AA contrast, reduce motion, no jank on a low-end Android in release). The web skills sumi:html, sumi:css-architecture and sumi:js-ts and the web evidence script do not apply here.');
+}
 if (config.modelProfile === 'performance') {
   lines.push('Model profile is "performance" (Opus-heavy). For routine work suggest /sumi:models balanced to cut cost.');
 }

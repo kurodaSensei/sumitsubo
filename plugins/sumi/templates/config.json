@@ -1,6 +1,7 @@
 {
-  "$comment": "Sumitsubo project config. Read by Sumitsubo hooks and commands.",
+  "$comment": "Sumitsubo project config. Read by Sumitsubo hooks and commands. platform: web | mobile (picks the acceptance criteria; performanceBudget applies to web).",
   "stack": [],
+  "platform": "web",
   "modelProfile": "balanced",
   "protectedBranches": [
     "main",

@@ -10,8 +10,8 @@
 
 ## Evidence
 - Tests: <command → result>
-- Accessibility: <axe result / keyboard path checked>
-- Performance: <Lighthouse or web-vitals numbers, before → after>
+- Accessibility: <axe result / keyboard path checked — or, on mobile, semantics + 130 % text test, TalkBack/VoiceOver pass>
+- Performance: <Lighthouse or web-vitals numbers, before → after — or, on mobile, release build on the low-end device>
 - Screenshots / preview: <links>
 
 ## Deliberate simplifications

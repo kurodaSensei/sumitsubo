@@ -1,6 +1,6 @@
 ---
 name: html
-description: Modern semantic HTML standards — native elements before JavaScript (dialog, details, popover, search, form validation), document structure, landmarks, forms, media, metadata and ID conventions. Use when writing or reviewing markup in any template language (*.html, *.vue templates, *.jsx/*.tsx JSX, *.liquid, *.twig, *.php templates) or deciding whether a UI behavior needs JavaScript at all. Framework-agnostic baseline; stack pack skills take precedence for stack specifics.
+description: Modern semantic HTML standards — native elements before JavaScript (dialog, details, popover, search, form validation), document structure, landmarks, forms, media, metadata and ID conventions. Use when writing or reviewing markup in any template language (*.html, *.vue templates, *.jsx/*.tsx JSX, *.liquid, *.twig, *.php templates) or deciding whether a UI behavior needs JavaScript at all. Framework-agnostic baseline; stack pack skills take precedence for stack specifics. Web only: do not use in Flutter or native mobile projects (Dart, Swift, Kotlin, pubspec.yaml).
 ---
 
 # HTML — Semantic First, Platform First

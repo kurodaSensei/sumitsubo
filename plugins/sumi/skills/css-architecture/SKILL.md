@@ -1,6 +1,6 @@
 ---
 name: css-architecture
-description: Modern CSS architecture for any stack (plain CSS, SCSS, Tailwind v4, scoped Vue/Svelte styles, CSS Modules) — tokens as custom properties from DESIGN.md, cascade layers, naming, specificity, intrinsic and fluid layout, container queries, logical properties, modern selectors, dark mode and reduced motion. Use when writing or reviewing *.css, *.scss, style blocks, Tailwind classes or theme config, or when layout/responsiveness/theming is involved.
+description: Modern CSS architecture for any stack (plain CSS, SCSS, Tailwind v4, scoped Vue/Svelte styles, CSS Modules) — tokens as custom properties from DESIGN.md, cascade layers, naming, specificity, intrinsic and fluid layout, container queries, logical properties, modern selectors, dark mode and reduced motion. Use when writing or reviewing *.css, *.scss, style blocks, Tailwind classes or theme config, or when layout/responsiveness/theming is involved. Web only: do not use in Flutter or native mobile projects (Dart, Swift, Kotlin, pubspec.yaml).
 ---
 
 # CSS Architecture
