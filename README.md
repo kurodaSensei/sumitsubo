@@ -5,7 +5,7 @@
 # Sumitsubo 墨壺
 
 **Mark the line before you cut.**<br>
-A Claude Code framework for web design and development: direction first, then the work.
+A Claude Code framework for web and mobile design and development: direction first, then the work.
 
 [![Version](https://img.shields.io/badge/version-0.7.0-1f2937?style=flat-square)](.claude-plugin/marketplace.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1f2937?style=flat-square)](LICENSE)
@@ -32,7 +32,7 @@ You need [Claude Code](https://docs.claude.com/en/docs/claude-code) and git. No 
 npx sumitsubo
 ```
 
-Run it inside a project and it installs the core, the design layer, every companion and the stack pack it detects (Nuxt, Next.js, Shopify or WordPress), then checks the installed files on disk rather than trusting the success message. Needs Node 18+.
+Run it inside a project and it installs the core, the design layer, every companion and the stack pack it detects (Nuxt, Next.js, Shopify, WordPress or Flutter), then checks the installed files on disk rather than trusting the success message. Needs Node 18+.
 
 ```bash
 npx sumitsubo --stack nuxt,wordpress   # choose stack packs instead of detecting them
@@ -155,12 +155,14 @@ Switch per project with `/sumi:models balanced | economy | performance`. → [Mo
 
 | Plugin | | What it gives you |
 |---|---|---|
-| [`sumi`](https://sumitsubo-docs.vercel.app/en/skills/sumi/workflow) | core | Adaptive workflow, scope check, line budgets, risk gates, budgeted receipt-based reviews, model routing, standards for HTML, CSS, JS/TS, accessibility (WCAG 2.2 AA) and performance (Core Web Vitals), git and secret guard hooks |
+| [`sumi`](https://sumitsubo-docs.vercel.app/en/skills/sumi/workflow) | core | Adaptive workflow, scope check, line budgets, risk gates, budgeted receipt-based reviews, model routing, standards for HTML, CSS, JS/TS, accessibility (WCAG 2.2 AA) and performance (Core Web Vitals on the web; mobile criteria for apps), git and secret guard hooks |
 | [`sumi-design`](https://sumitsubo-docs.vercel.app/en/skills/sumi-design/design-direction) | core | Creative direction, anti-slop catalog, design ledger, `DESIGN.md` tokens with contrast checker, motion rules, design lens, Claude Design bridge |
 | [`sumi-nuxt`](https://sumitsubo-docs.vercel.app/en/skills/sumi-nuxt/nuxt-architecture) | stack | Nuxt 4, Vue 3.5, Firebase/Firestore, Tailwind v4 |
 | [`sumi-react`](https://sumitsubo-docs.vercel.app/en/skills/sumi-react/next-app-router) | stack | React 19: Next.js App Router, caching, Server Actions, and Vite SPAs with React Router, Zustand and TanStack Query; testing |
 | [`sumi-shopify`](https://sumitsubo-docs.vercel.app/en/skills/sumi-shopify/shopify-liquid) | stack | Online Store 2.0 themes: Liquid, sections and blocks, storefront JS, e-commerce accessibility |
 | [`sumi-wordpress`](https://sumitsubo-docs.vercel.app/en/skills/sumi-wordpress/wp-block-theme) | stack | Native block themes with no build step: `theme.json` design system, dynamic blocks, core APIs over plugins, token audit |
+| [`sumi-mobile`](https://sumitsubo-docs.vercel.app/en/skills/sumi-mobile/mobile-method) | method | Mobile method for Flutter, SwiftUI and Compose: contract folder, screen sheets, reference platform and port, Maestro, store readiness |
+| [`sumi-flutter`](https://sumitsubo-docs.vercel.app/en/skills/sumi-flutter/flutter-architecture) | stack | Flutter: core/data/state/ui layers, state without packages, widget tests over in-memory SQLite, goldens, Maestro, native islands, permissions, store policies and signing |
 
 <details>
 <summary><strong>All commands</strong></summary>
@@ -220,7 +222,7 @@ npm run evals -- sumi-design -- --tag slop --ablation with-without --allow-tools
                                              # slop rate with and without the design layer
 ```
 
-CI runs `validate.mjs` and a clean install (no SSH keys, no HTTPS rewrite, all four stack packs) on every push, and `check-companions.mjs` on pull requests and weekly on a schedule. The schedule is the point — the companions live in repositories this project does not control, so an author renaming a folder breaks `/plugin install` for everyone on a day nobody here pushed anything.
+CI runs `validate.mjs` and a clean install (no SSH keys, no HTTPS rewrite, every stack pack) on every push, and `check-companions.mjs` on pull requests and weekly on a schedule. The schedule is the point — the companions live in repositories this project does not control, so an author renaming a folder breaks `/plugin install` for everyone on a day nobody here pushed anything.
 
 Releasing is one command and one merge:
 

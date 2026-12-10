@@ -2,13 +2,14 @@
 
 > Documentación completa y referencia de cada skill y comando: **[sumitsubo-docs.vercel.app](https://sumitsubo-docs.vercel.app)** · [English](https://sumitsubo-docs.vercel.app/en) · [repo del sitio](https://github.com/kurodaSensei/sumitsubo-docs)
 
-Sumitsubo es tu framework personal de IA para diseño y desarrollo web con Claude Code. Los archivos del framework están en inglés (los modelos siguen mejor las instrucciones así y queda listo para publicarse); Claude te responde siempre en tu idioma.
+Sumitsubo es tu framework personal de IA para diseño y desarrollo web y móvil con Claude Code. Los archivos del framework están en inglés (los modelos siguen mejor las instrucciones así y queda listo para publicarse); Claude te responde siempre en tu idioma.
 
 ## Cómo está organizado
 
 - **sumi**: cómo se trabaja (flujo, calidad, accesibilidad, performance, review, hooks).
 - **sumi-design**: cómo se diseña sin AI slop (dirección creativa, catálogo anti-slop, registro anti-repetición, tokens, movimiento).
-- **Paquetes de stack**: sumi-nuxt, sumi-react (Next.js y SPAs con Vite), sumi-shopify y sumi-wordpress. En cada proyecto instalas solo los que uses.
+- **Paquetes de stack**: sumi-nuxt, sumi-react (Next.js y SPAs con Vite), sumi-shopify, sumi-wordpress y sumi-flutter. En cada proyecto instalas solo los que uses.
+- **sumi-mobile**: el método para apps (contrato, fichas de pantalla, plataforma de referencia y port, Maestro, tiendas). Llega solo con sumi-flutter; en apps nativas (SwiftUI, Compose) se instala por su cuenta. En un proyecto móvil (`"platform"` distinto de `"web"` en `.sumi/config.json`, o un `pubspec.yaml` de Flutter) los criterios de accesibilidad y rendimiento son los móviles.
 
 ## Instalación (una vez)
 

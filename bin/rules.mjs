@@ -113,8 +113,21 @@ function writeShared(out, skills, plugins) {
   return dest;
 }
 
+// A stack pack's local dependencies come with it (sumi-flutter → sumi-mobile), as they do in Claude Code.
+export function withDependencies(roots) {
+  const out = [];
+  const visit = (p) => {
+    const file = join(PKG_ROOT, 'plugins', p, '.claude-plugin', 'plugin.json');
+    if (out.includes(p) || !existsSync(file)) return;
+    out.push(p);
+    for (const d of JSON.parse(read(file)).dependencies ?? []) visit(d);
+  };
+  roots.forEach(visit);
+  return out;
+}
+
 export function exportRules({ cwd, targets, stacks, version, dryRun, log }) {
-  const plugins = ['sumi', 'sumi-design', ...stacks.map((s) => `sumi-${s}`)];
+  const plugins = withDependencies(['sumi', 'sumi-design', ...stacks.map((s) => `sumi-${s}`)]);
   const skills = collectSkills(plugins);
   const facts = projectFacts(cwd, stacks);
   const written = [];
