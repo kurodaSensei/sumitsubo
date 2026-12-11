@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.2 — proposed (not released)
+
+- `sumi` guards (`guard-edit`, `guard-git`) read the branch of the session's own repo. In a git worktree `CLAUDE_PROJECT_DIR` still names the main checkout, so the guards saw `main` and blocked every edit and commit in a feature worktree. They now use the top level of the session's cwd and fall back to `CLAUDE_PROJECT_DIR` outside git. Tests cover a worktree inside the main checkout.
+
 ## 0.8.1 — proposed (not released)
 
 - `sumi-design` depends only on `sumi`, `impeccable`, `taste` and `emil-design-eng`. `taste-minimalist`, `taste-brutalist`, `taste-soft`, `emil-review-animations` and `emil-animation-vocabulary` are optional: a disabled dependency stopped `sumi-design` from loading. They stay in the marketplace and install on their own (`/plugin install <name>@sumitsubo`); `/sumi-design:deps` lists them as optional.
