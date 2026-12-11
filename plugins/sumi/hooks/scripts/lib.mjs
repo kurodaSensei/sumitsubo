@@ -12,16 +12,22 @@ export function readInput() {
   }
 }
 
-// The repo the session is working in. In a git worktree CLAUDE_PROJECT_DIR still names the main
-// checkout, so the cwd's own top level wins: otherwise the guard reads main's branch, not the worktree's.
+// Top level of the git checkout holding `dir` (a worktree counts as its own checkout), or null.
+// --show-cdup keeps the caller's path spelling (e.g. /var vs /private/var on macOS), so paths still match.
+export function repoRoot(dir) {
+  try {
+    const up = execFileSync('git', ['rev-parse', '--show-cdup'], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    return resolve(dir, up || '.');
+  } catch {
+    return null;
+  }
+}
+
+// The repo the session's commands run in. In a git worktree CLAUDE_PROJECT_DIR still names the main
+// checkout, so the cwd's own checkout wins: otherwise the guard reads main's branch, not the worktree's.
 export function projectRoot(input) {
   const cwd = input.cwd || process.cwd();
-  try {
-    // --show-cdup keeps the cwd's own spelling (e.g. /var vs /private/var on macOS), so file paths still match.
-    return resolve(cwd, execFileSync('git', ['rev-parse', '--show-cdup'], { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() || '.');
-  } catch {
-    return process.env.CLAUDE_PROJECT_DIR || cwd;
-  }
+  return repoRoot(cwd) ?? process.env.CLAUDE_PROJECT_DIR ?? cwd;
 }
 
 // "web" or "mobile". `platform` in .sumi/config.json wins (any value other than

@@ -153,6 +153,10 @@ test('guard-edit reads the worktree branch, not the main checkout', () => {
   assert.equal(runIn('guard-edit.mjs', wt, main, { file_path: join(wt, 'a.js'), content: 'ok' }), 'allow');
   assert.equal(runIn('guard-edit.mjs', main, main, { file_path: join(main, 'a.js'), content: 'ok' }), 'deny');
 });
+test('guard-edit from a worktree still protects files in the main checkout', () => {
+  const { main, wt } = worktree();
+  assert.equal(runIn('guard-edit.mjs', wt, main, { file_path: join(main, 'lib', 'new.js'), content: 'ok' }), 'deny');
+});
 test('guard-git allows a commit in a worktree on a feature branch', () => {
   const { main, wt } = worktree();
   assert.equal(runIn('guard-git.mjs', wt, main, { command: 'git commit -m x' }), 'allow');

@@ -1,17 +1,21 @@
 // In Sumitsubo projects: keeps code edits off protected branches and blocks obvious secrets in written content.
-import { resolve, relative, isAbsolute } from 'node:path';
+import { resolve, relative, isAbsolute, dirname } from 'node:path';
+import { existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { readInput, projectRoot, loadConfig, currentBranch, decide } from './lib.mjs';
+import { readInput, projectRoot, repoRoot, loadConfig, currentBranch, decide } from './lib.mjs';
 
 const input = readInput();
-const root = projectRoot(input);
-const config = loadConfig(root);
-if (!config) process.exit(0);
-
 const ti = input.tool_input ?? {};
 const filePath = String(ti.file_path ?? ti.notebook_path ?? '');
 if (!filePath) process.exit(0);
-const abs = resolve(root, filePath);
+const abs = resolve(projectRoot(input), filePath);
+
+// Guard the checkout that holds the file (main or a worktree), whatever the session's cwd.
+let dir = dirname(abs);
+while (!existsSync(dir) && dirname(dir) !== dir) dir = dirname(dir);
+const root = repoRoot(dir) ?? projectRoot(input);
+const config = loadConfig(root);
+if (!config) process.exit(0);
 const rel = relative(root, abs);
 const insideProject = rel && !rel.startsWith('..') && !isAbsolute(rel);
 
