@@ -1,6 +1,6 @@
 {
   "name": "sumi-flutter",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "description": "Flutter stack pack: core/data/state/ui layers with pure tested logic and state without packages, widget tests over in-memory SQLite, goldens and Maestro, native islands in Kotlin and Swift, permissions, Play and App Store policies and release signing.",
   "author": {
     "name": "Alfredo Romero"

@@ -2,7 +2,7 @@
 // when .sumi/config.json exists in the project root, so other repos are untouched.
 import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
 export function readInput() {
   try {
@@ -12,8 +12,22 @@ export function readInput() {
   }
 }
 
+// Top level of the git checkout holding `dir` (a worktree counts as its own checkout), or null.
+// --show-cdup keeps the caller's path spelling (e.g. /var vs /private/var on macOS), so paths still match.
+export function repoRoot(dir) {
+  try {
+    const up = execFileSync('git', ['rev-parse', '--show-cdup'], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    return resolve(dir, up || '.');
+  } catch {
+    return null;
+  }
+}
+
+// The repo the session's commands run in. In a git worktree CLAUDE_PROJECT_DIR still names the main
+// checkout, so the cwd's own checkout wins: otherwise the guard reads main's branch, not the worktree's.
 export function projectRoot(input) {
-  return process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd();
+  const cwd = input.cwd || process.cwd();
+  return repoRoot(cwd) ?? process.env.CLAUDE_PROJECT_DIR ?? cwd;
 }
 
 // "web" or "mobile". `platform` in .sumi/config.json wins (any value other than

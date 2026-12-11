@@ -129,3 +129,42 @@ test('guard-edit allows a secret in a git-ignored .env', () => {
   writeFileSync(join(dir, '.gitignore'), '.env\n');
   assert.equal(run('guard-edit.mjs', dir, { file_path: '.env', content: `AWS=${key}` }), 'allow');
 });
+
+// Claude Code keeps CLAUDE_PROJECT_DIR on the main checkout while the session works in a worktree.
+function worktree() {
+  const main = repo();
+  git(main, 'add', '.sumi');
+  git(main, 'commit', '-q', '-m', 'sumi');
+  const wt = join(main, '.claude', 'worktrees', 'wt'); // where Claude Code puts them: inside the main checkout
+  git(main, 'worktree', 'add', '-q', '-b', 'feat/x', wt);
+  return { main, wt };
+}
+function runIn(script, cwd, projectDir, tool_input) {
+  const r = spawnSync('node', [join(scripts, script)], {
+    input: JSON.stringify({ cwd, tool_input }),
+    env: { ...env, CLAUDE_PROJECT_DIR: projectDir },
+    encoding: 'utf8',
+  });
+  assert.equal(r.status, 0, r.stderr);
+  return r.stdout ? JSON.parse(r.stdout).hookSpecificOutput.permissionDecision : 'allow';
+}
+test('guard-edit reads the worktree branch, not the main checkout', () => {
+  const { main, wt } = worktree();
+  assert.equal(runIn('guard-edit.mjs', wt, main, { file_path: join(wt, 'a.js'), content: 'ok' }), 'allow');
+  assert.equal(runIn('guard-edit.mjs', main, main, { file_path: join(main, 'a.js'), content: 'ok' }), 'deny');
+});
+test('guard-edit from a worktree still protects files in the main checkout', () => {
+  const { main, wt } = worktree();
+  assert.equal(runIn('guard-edit.mjs', wt, main, { file_path: join(main, 'lib', 'new.js'), content: 'ok' }), 'deny');
+});
+test('guard-git allows a commit in a worktree on a feature branch', () => {
+  const { main, wt } = worktree();
+  assert.equal(runIn('guard-git.mjs', wt, main, { command: 'git commit -m x' }), 'allow');
+  assert.equal(runIn('guard-git.mjs', main, main, { command: 'git commit -m x' }), 'deny');
+});
+test('guard-edit still checks secrets in a file outside the project', () => {
+  const dir = repo({ branch: 'feat/x' });
+  const other = repo({ config: false, branch: 'feat/y' });
+  assert.equal(runIn('guard-edit.mjs', dir, dir, { file_path: join(other, 'a.js'), content: `k="${key}"` }), 'deny');
+  assert.equal(runIn('guard-edit.mjs', dir, dir, { file_path: join(other, 'a.js'), content: 'ok' }), 'allow');
+});
