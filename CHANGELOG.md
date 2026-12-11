@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.1 — proposed (not released)
+
+- `sumi-design` depends only on `sumi`, `impeccable`, `taste` and `emil-design-eng`. `taste-minimalist`, `taste-brutalist`, `taste-soft`, `emil-review-animations` and `emil-animation-vocabulary` are optional: a disabled dependency stopped `sumi-design` from loading. They stay in the marketplace and install on their own (`/plugin install <name>@sumitsubo`); `/sumi-design:deps` lists them as optional.
+
 ## 0.8.0 — proposed (not released)
 
 Mobile apps join the web. First real project: Balanza (Flutter). The method also serves native SwiftUI + Compose apps (Sorbo, Explora EV).

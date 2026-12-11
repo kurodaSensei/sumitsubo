@@ -11,8 +11,8 @@ Generic AI design is what happens when the model fills every unspecified decisio
 
 Installed automatically as dependencies of `sumi-design` (referenced from their upstream repos):
 - **Impeccable** (`impeccable`): product context (`PRODUCT.md`), critique, audit, polish, anti-pattern detectors. Stages 1 and 6.
-- **Taste** (`taste` = design-taste-frontend, plus the classic style families `taste-minimalist`, `taste-brutalist`, `taste-soft`, which run only when called by name): variance / motion / density dials and style references. Stage 3; `taste` also covers redesigns of existing sites.
-- **Emil Kowalski** (`emil-design-eng`, `emil-review-animations`, `emil-animation-vocabulary`): motion craft and motion audits. Stage 6 and `sumi-design:motion`.
+- **Taste** (`taste` = design-taste-frontend, plus the classic style families `taste-minimalist`, `taste-brutalist`, `taste-soft`, which run only when called by name and are optional: `/plugin install taste-<family>@sumitsubo`): variance / motion / density dials and style references. Stage 3; `taste` also covers redesigns of existing sites.
+- **Emil Kowalski** (`emil-design-eng`; optional `emil-review-animations` and `emil-animation-vocabulary`, installed on their own): motion craft and motion audits. Stage 6 and `sumi-design:motion`.
 If any is missing (e.g. installed without dependencies), run `/sumi-design:deps`.
 
 ## Stage 1 — Discovery brief

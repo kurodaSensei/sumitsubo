@@ -7,7 +7,7 @@
 **Mark the line before you cut.**<br>
 A Claude Code framework for web and mobile design and development: direction first, then the work.
 
-[![Version](https://img.shields.io/badge/version-0.8.0-1f2937?style=flat-square)](.claude-plugin/marketplace.json)
+[![Version](https://img.shields.io/badge/version-0.8.1-1f2937?style=flat-square)](.claude-plugin/marketplace.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1f2937?style=flat-square)](LICENSE)
 [![Claude Code plugins](https://img.shields.io/badge/Claude%20Code-6%20plugins%20%C2%B7%2035%20skills-1f2937?style=flat-square)](#whats-inside)
 [![Docs](https://img.shields.io/badge/docs-sumitsubo--docs.vercel.app-1f2937?style=flat-square)](https://sumitsubo-docs.vercel.app/en)
@@ -32,7 +32,7 @@ You need [Claude Code](https://docs.claude.com/en/docs/claude-code) and git. No 
 npx sumitsubo
 ```
 
-Run it inside a project and it installs the core, the design layer, every companion and the stack pack it detects (Nuxt, Next.js, Shopify, WordPress or Flutter), then checks the installed files on disk rather than trusting the success message. Needs Node 18+.
+Run it inside a project and it installs the core, the design layer, its required companions and the stack pack it detects (Nuxt, Next.js, Shopify, WordPress or Flutter), then checks the installed files on disk rather than trusting the success message. Needs Node 18+.
 
 ```bash
 npx sumitsubo --stack nuxt,wordpress   # choose stack packs instead of detecting them

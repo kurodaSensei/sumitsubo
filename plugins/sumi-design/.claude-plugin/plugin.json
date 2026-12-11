@@ -1,6 +1,6 @@
 {
   "name": "sumi-design",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Anti-slop design direction: brief, anti-references, three divergent directions, cross-project repetition ledger, DESIGN.md tokens and motion rules. Orchestrates Impeccable, Taste and Emil Kowalski skills.",
   "author": {
     "name": "Alfredo Romero"
@@ -17,12 +17,7 @@
     "sumi",
     "impeccable",
     "taste",
-    "taste-minimalist",
-    "taste-brutalist",
-    "taste-soft",
-    "emil-design-eng",
-    "emil-review-animations",
-    "emil-animation-vocabulary"
+    "emil-design-eng"
   ],
   "homepage": "https://sumitsubo-docs.vercel.app/en",
   "repository": "https://github.com/kurodaSensei/sumitsubo"
