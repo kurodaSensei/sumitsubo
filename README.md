@@ -32,7 +32,7 @@ You need [Claude Code](https://docs.claude.com/en/docs/claude-code) and git. No 
 npx sumitsubo
 ```
 
-Run it inside a project and it installs the core, the design layer, every companion and the stack pack it detects (Nuxt, Next.js, Shopify, WordPress or Flutter), then checks the installed files on disk rather than trusting the success message. Needs Node 18+.
+Run it inside a project and it installs the core, the design layer, its required companions and the stack pack it detects (Nuxt, Next.js, Shopify, WordPress or Flutter), then checks the installed files on disk rather than trusting the success message. Needs Node 18+.
 
 ```bash
 npx sumitsubo --stack nuxt,wordpress   # choose stack packs instead of detecting them

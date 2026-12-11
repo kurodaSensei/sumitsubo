@@ -2,7 +2,7 @@
 
 ## 0.8.1 — proposed (not released)
 
-- `sumi-design` no longer depends on `taste-minimalist`. A disabled dependency stopped `sumi-design` from loading; the style family stays in the marketplace and installs on its own (`/plugin install taste-minimalist@sumitsubo`).
+- `sumi-design` depends only on `sumi`, `impeccable`, `taste` and `emil-design-eng`. `taste-minimalist`, `taste-brutalist`, `taste-soft`, `emil-review-animations` and `emil-animation-vocabulary` are optional: a disabled dependency stopped `sumi-design` from loading. They stay in the marketplace and install on their own (`/plugin install <name>@sumitsubo`); `/sumi-design:deps` lists them as optional.
 
 ## 0.8.0 — proposed (not released)
 
