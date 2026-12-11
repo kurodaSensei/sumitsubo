@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.1 — proposed (not released)
+
+- `sumi-design` no longer depends on `taste-minimalist`. A disabled dependency stopped `sumi-design` from loading; the style family stays in the marketplace and installs on its own (`/plugin install taste-minimalist@sumitsubo`).
+
 ## 0.8.0 — proposed (not released)
 
 Mobile apps join the web. First real project: Balanza (Flutter). The method also serves native SwiftUI + Compose apps (Sorbo, Explora EV).
