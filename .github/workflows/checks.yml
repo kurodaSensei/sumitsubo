@@ -60,7 +60,7 @@ jobs:
         with:
           node-version: '24'
       - run: npm install -g @anthropic-ai/claude-code
-      - run: node bin/sumitsubo.mjs --sandbox --from . --no-ssh --no-rewrite --stack nuxt,react,shopify,wordpress
+      - run: node bin/sumitsubo.mjs --sandbox --from . --no-ssh --no-rewrite --stack nuxt,react,shopify,wordpress,flutter
 
   # The evidence runner against a fixture site: a clean page must pass and a
   # page with known accessibility errors must fail the gate (exit 2).

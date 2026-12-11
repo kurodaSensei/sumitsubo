@@ -1,6 +1,6 @@
 ---
 name: design-tokens
-description: How to write and use DESIGN.md — the single source of truth for a project's visual system (type, color roles in OKLCH, spacing, radius, elevation, motion, breakpoints, focus and a11y rules) — and how to translate it into CSS custom properties, Tailwind v4 @theme, Shopify theme settings or WordPress theme.json. Includes a contrast checker. Use when creating or editing DESIGN.md, adding a token, theming, building dark mode, or wiring tokens into a stack.
+description: How to write and use DESIGN.md — the single source of truth for a project's visual system (type, color roles in OKLCH, spacing, radius, elevation, motion, breakpoints, focus and a11y rules) — and how to translate it into CSS custom properties, Tailwind v4 @theme, Shopify theme settings, WordPress theme.json or Flutter (Dart), with a generator from one tokens JSON to CSS and Dart (Swift and Kotlin planned). Includes a contrast checker. Use when creating or editing DESIGN.md, adding a token, theming, building dark mode, or wiring tokens into a stack.
 ---
 
 # Design Tokens and DESIGN.md
@@ -41,7 +41,20 @@ description: How to write and use DESIGN.md — the single source of truth for a
   | all other roles | same name | `bg-surface`, `bg-accent`, `ring-focus` |
 - **Nuxt/Next**: same `tokens.css` imported globally; fonts through `@nuxt/fonts` / `next/font` with the families in DESIGN.md.
 - **Shopify**: brand-level tokens become `settings_schema.json` settings (color schemes, font pickers, ranges) output as CSS variables in the layout; section-level overrides map to the same variable names.
+- **Flutter**: generate `lib/ui/theme/tokens.dart` with the script below (`--format dart`): a `TokenColors` class with `light` and `dark` instances (ARGB `Color`s converted from OKLCH), and `TokenFont`, `TokenMotion` (`Duration`) and one namespace per numeric category (`TokenSpace`, `TokenRadius`) in logical pixels. `ThemeData` builds its `ColorScheme`, `TextTheme` and `ThemeExtension`s from them (`sumi-flutter:flutter-architecture`).
+- **SwiftUI / Compose** (planned): the same tokens JSON will emit Swift (`Color` extensions, `CGFloat` constants) and Kotlin (`Color`, `Dp`) with the same names; `--format swift|kotlin` is reserved and says so. Until then, write them by hand from the same JSON and keep the names identical across platforms (`sumi-mobile:mobile-method`).
 - **WordPress block themes**: `theme.json` `settings.color.palette`, `typography.fontFamilies` / `fontSizes` (fluid), `spacing.spacingSizes`, `custom` for radius/motion (the house approach for WordPress: see `sumi-wordpress:wp-block-theme`).
+
+## Generating token files
+
+When more than one platform consumes the tokens (a web site and an app, or two native apps), keep a machine-readable copy next to DESIGN.md (`contract/tokens/tokens.json` in mobile repos, `design/tokens.json` otherwise) and generate every platform file from it; never edit generated files.
+
+```bash
+node ${CLAUDE_PLUGIN_ROOT}/skills/design-tokens/scripts/tokens.mjs contract/tokens/tokens.json --format css --out assets/tokens.css
+node ${CLAUDE_PLUGIN_ROOT}/skills/design-tokens/scripts/tokens.mjs contract/tokens/tokens.json --format dart --out lib/ui/theme/tokens.dart
+```
+
+Format: `color` (roles; a string, or `{ "light", "dark" }`; hex, `rgb()` or `oklch()` without alpha), `font` (family names), `motion` (milliseconds) and any other category of numbers (`space`, `radius`, `size`…, px on the web, logical pixels in Flutter). The header of the script shows an example.
 
 ## Contrast verification (required)
 

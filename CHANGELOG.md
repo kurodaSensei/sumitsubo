@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.8.0 — proposed (not released)
+
+Mobile apps join the web. First real project: Balanza (Flutter). The method also serves native SwiftUI + Compose apps (Sorbo, Explora EV).
+
+### Added
+- **Platform-aware core.** `platform` in `.sumi/config.json` (`web` by default; any other value, or a `pubspec.yaml` that depends on the Flutter SDK, means mobile) picks the acceptance criteria. Mobile: semantic labels announced by TalkBack and VoiceOver, touch targets ≥ 48 dp, system text at 130 % with nothing clipped, contrast AA, "reduce motion" honored, no jank on a low-end Android in a `--release` build. The feature template carries both blocks; the session-start hook names the platform; `sumi:a11y` and `sumi:performance` gain mobile sections (Flutter, SwiftUI and Compose APIs, widget-test evidence); `/sumi:ship`, the a11y and performance lenses and the PR template use mobile evidence on mobile. `sumi:html`, `sumi:css-architecture` and `sumi:js-ts` now say they are web only.
+- **`sumi-mobile`**: the mobile method for any stack — a `contract/` folder as the single source of truth, one screen sheet per screen approved before code (template included), a reference platform built first and ported against the same sheet and tests, Maestro flows for end-to-end, parity and store screenshots, store readiness. Taken from Sorbo's native plan. It is its own pack, not part of `sumi-flutter`, so native apps get the method without Flutter guidance; future `sumi-swiftui` / `sumi-compose` packs can depend on it.
+- **`sumi-flutter`** (depends on `sumi-mobile`): `flutter-architecture` (core/data/state/ui, pure tested logic in core, state with `ChangeNotifier` + `InheritedNotifier` before any package), `flutter-testing` (widget tests with real state over in-memory SQLite, 130 % text and semantics guidelines, goldens with bundled fonts, Maestro), `flutter-platform` (native islands in Kotlin and Swift behind one Dart channel class, permissions in context, Play and App Store policies, release signing). Trigger evals for both new packs.
+- **Dart tokens.** `design-tokens/scripts/tokens.mjs` generates CSS custom properties or a Dart file (`TokenColors` light/dark with OKLCH converted to ARGB, `TokenFont`, `TokenMotion`, one namespace per numeric scale) from one tokens JSON; `swift` and `kotlin` are reserved formats. `contrast.mjs` exports its color parser.
+- **Installer**: detects Flutter (`pubspec.yaml` with `sdk: flutter`) and installs `sumi-flutter` (+ `sumi-mobile`); `--stack flutter`; `npx sumitsubo rules` follows local pack dependencies. Verified with `--sandbox` in Balanza: 18 plugins installed and checked on disk.
+- `/sumi:init` detects Flutter, writes `platform`, and recommends `sumi-flutter`, or `sumi-mobile` alone for native apps.
+
+### Also since 0.7.0
+- A band above the prompt for the active slice. (#27)
+- `/sumi:init` recommends Context7 and security-guidance; `/sumi:doctor` reports them.
+- `/sumi:ship` has a production-readiness checklist for apps.
+- Feature files record failed attempts, so a resume does not retry them.
+- Risk notes per companion in the weekly bump PR; `/skill-doctor` before trigger evals. (#26)
+
+### Validation and tests
+- `validate.mjs` fails when a stack in the installer has no pack or a CI install check misses a stack. CI installs every stack, Flutter included.
+- New tests: platform detection and the session-start line, Flutter stack detection, rules dependencies, the token generator (CSS, Dart, reserved formats).
+
 ## 0.7.0 — 2026-11-10
 
 ### Fixes

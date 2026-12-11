@@ -3,7 +3,7 @@
 // It never writes Claude Code's settings files itself; everything goes through
 // `claude plugin` so the internal format can change without breaking this.
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, chmodSync, statSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, chmodSync, statSync, realpathSync } from 'node:fs';
 import { join, resolve, isAbsolute } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const PKG = JSON.parse(readFileSync(fileURLToPath(new URL('../package.json', import.meta.url)), 'utf8'));
 const MARKETPLACE = 'sumitsubo';
 const DEFAULT_SOURCE = 'kurodaSensei/sumitsubo';
-const STACKS = ['nuxt', 'react', 'shopify', 'wordpress'];
+export const STACKS = ['nuxt', 'react', 'shopify', 'wordpress', 'flutter'];
 const WIN = process.platform === 'win32';
 
 // ---------- args ----------
@@ -56,7 +56,9 @@ Usage
                                        Codex / AGENTS.md agents, in this folder
 
 Options
-  --stack nuxt,react,shopify,wordpress  stack packs to install (default: detected in this folder)
+  --stack nuxt,react,shopify,wordpress,flutter
+                                        stack packs to install (default: detected in this folder);
+                                        flutter also brings sumi-mobile (the mobile method)
   --core                                only the core plugin (sumi), no design layer
   --scope user|project|local            where Claude Code records the install (default: user)
   --from <path|owner/repo>              marketplace source (default: ${DEFAULT_SOURCE}); a local
@@ -170,7 +172,7 @@ function prerequisites(o) {
   if (o.sandbox) ok(`sandbox profile: ${o.sandboxDir}`);
 }
 
-function detectStack(dir) {
+export function detectStack(dir) {
   const has = (p) => existsSync(join(dir, p));
   const any = (re) => { try { return readdirSync(dir).some((f) => re.test(f)); } catch { return false; } };
   const found = [];
@@ -180,6 +182,8 @@ function detectStack(dir) {
   if (any(/^next\.config\./) || has('app/layout.tsx') || has('src/app/layout.tsx') || viteReact) found.push('react');
   if (has('config/settings_schema.json') && has('sections')) found.push('shopify');
   if (has('theme.json') || has('functions.php') || (has('style.css') && /Theme Name:/i.test(safeRead(join(dir, 'style.css'))))) found.push('wordpress');
+  // A Flutter app depends on the Flutter SDK (`flutter:\n    sdk: flutter`); a pure Dart package does not.
+  if (/^\s+sdk:\s*flutter\b/m.test(safeRead(join(dir, 'pubspec.yaml')))) found.push('flutter');
   return found;
 }
 const safeRead = (p) => { try { return readFileSync(p, 'utf8'); } catch { return ''; } };
@@ -364,7 +368,7 @@ async function uninstall(o) {
     if (!/^y(es)?$/i.test(a.trim())) { console.log('Nothing removed.'); return; }
   }
   // Dependents first, so nothing is removed while another plugin still needs it.
-  const rank = (id) => (/^sumi-(nuxt|react|shopify|wordpress)@/.test(id) ? 0 : id.startsWith('sumi-design@') ? 1 : id.startsWith('sumi@') ? 2 : 3);
+  const rank = (id) => (/^sumi-(nuxt|react|shopify|wordpress|flutter)@/.test(id) ? 0 : /^sumi-(design|mobile)@/.test(id) ? 1 : id.startsWith('sumi@') ? 2 : 3);
   for (const p of [...list].sort((a, b) => rank(a.id) - rank(b.id))) {
     claude(o, ['plugin', 'uninstall', p.id, '--scope', p.scope ?? 'user'], { allowFail: true });
   }
@@ -373,22 +377,25 @@ async function uninstall(o) {
 }
 
 // ---------- main ----------
-const o = parseArgs(process.argv.slice(2));
-if (o.cmd === 'help') { console.log(HELP); process.exit(0); }
-if (o.cmd === 'version') { console.log(PKG.version); process.exit(0); }
-if (o.sandbox) {
-  o.sandboxDir = o.sandboxDir ? (isAbsolute(o.sandboxDir) ? o.sandboxDir : resolve(o.sandboxDir)) : mkdtempSync(join(tmpdir(), 'sumi-sandbox-'));
-  mkdirSync(o.sandboxDir, { recursive: true });
+// Only when run as the CLI (npx links to this file), so tests and validate.mjs can import STACKS and detectStack.
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const o = parseArgs(process.argv.slice(2));
+  if (o.cmd === 'help') { console.log(HELP); process.exit(0); }
+  if (o.cmd === 'version') { console.log(PKG.version); process.exit(0); }
+  if (o.sandbox) {
+    o.sandboxDir = o.sandboxDir ? (isAbsolute(o.sandboxDir) ? o.sandboxDir : resolve(o.sandboxDir)) : mkdtempSync(join(tmpdir(), 'sumi-sandbox-'));
+    mkdirSync(o.sandboxDir, { recursive: true });
+  }
+  if (o.json) {
+    if (!['install', 'doctor', 'update'].includes(o.cmd)) die('--json works with install, doctor and update');
+    jsonMode = true;
+    console.log = (...a) => console.error(...a);
+    report.command = o.cmd;
+    report.version = PKG.version;
+  }
+  if (o.cmd !== 'rules') o.env = childEnv(o);
+  console.log(`${bold('Sumitsubo')} ${dim(`墨壺 · installer ${PKG.version}`)}`);
+  const commands = { install, doctor, update, uninstall, rules };
+  if (!commands[o.cmd]) die(`unknown command "${o.cmd}" (see --help)`);
+  await commands[o.cmd](o);
 }
-if (o.json) {
-  if (!['install', 'doctor', 'update'].includes(o.cmd)) die('--json works with install, doctor and update');
-  jsonMode = true;
-  console.log = (...a) => console.error(...a);
-  report.command = o.cmd;
-  report.version = PKG.version;
-}
-if (o.cmd !== 'rules') o.env = childEnv(o);
-console.log(`${bold('Sumitsubo')} ${dim(`墨壺 · installer ${PKG.version}`)}`);
-const commands = { install, doctor, update, uninstall, rules };
-if (!commands[o.cmd]) die(`unknown command "${o.cmd}" (see --help)`);
-await commands[o.cmd](o);

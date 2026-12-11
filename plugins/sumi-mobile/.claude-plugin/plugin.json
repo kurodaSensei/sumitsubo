@@ -1,0 +1,22 @@
+{
+  "name": "sumi-mobile",
+  "version": "0.8.0",
+  "description": "Mobile method for any stack (Flutter, SwiftUI, Jetpack Compose): a shared contract folder, one screen sheet per screen approved before code, a reference platform built first and ported against the same sheet and tests, Maestro flows for end-to-end and parity, and store readiness.",
+  "author": {
+    "name": "Alfredo Romero"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mobile",
+    "ios",
+    "android",
+    "maestro",
+    "swiftui",
+    "jetpack-compose"
+  ],
+  "dependencies": [
+    "sumi"
+  ],
+  "homepage": "https://sumitsubo-docs.vercel.app/en",
+  "repository": "https://github.com/kurodaSensei/sumitsubo"
+}

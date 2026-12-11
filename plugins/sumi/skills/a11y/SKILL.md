@@ -1,6 +1,6 @@
 ---
 name: a11y
-description: Accessibility to WCAG 2.2 AA as an acceptance criterion — semantics, keyboard and focus management, names and descriptions, contrast and non-color cues, motion, forms and errors, dynamic updates, target size, and testing with axe plus manual keyboard and screen reader passes. Use when building or reviewing any UI component, page, form, modal, menu, carousel or interactive widget in any stack, and before shipping visual work.
+description: Accessibility to WCAG 2.2 AA as an acceptance criterion — semantics, keyboard and focus management, names and descriptions, contrast and non-color cues, motion, forms and errors, dynamic updates, target size, and testing with axe plus manual keyboard and screen reader passes. Has a mobile section for Flutter, SwiftUI and Jetpack Compose apps (Semantics, TalkBack/VoiceOver, 48 dp targets, system text scale, reduce motion). Use when building or reviewing any UI component, page, screen, form, modal, menu, carousel or interactive widget in any stack, and before shipping visual work.
 ---
 
 # Accessibility — WCAG 2.2 AA
@@ -69,6 +69,24 @@ Accessibility is part of "done", not a later audit. Native HTML gets you most of
 4. **Screen reader smoke test** for new widgets: VoiceOver (Safari) or NVDA (Firefox/Chrome) — name, role and state announced correctly.
 5. **Contrast**: check new token pairs (sumi-design `contrast.mjs`).
 
+## Mobile apps (Flutter, SwiftUI, Compose)
+
+On a mobile project (`platform` other than `web` in `.sumi/config.json`) these replace the web-only parts above (axe, keyboard tab order, zoom and reflow); the five questions, contrast, non-color cues and content rules still apply.
+
+| Criterion | Flutter | SwiftUI | Compose |
+|---|---|---|---|
+| Every control has a name, role and state | `Semantics(label:, button:, selected:)`, `tooltip` on icon buttons, `excludeSemantics` / `MergeSemantics` for composite rows | `.accessibilityLabel`, `.accessibilityAddTraits`, `.accessibilityElement(children: .combine)` | `contentDescription`, `Modifier.semantics { role; stateDescription }`, `mergeDescendants` |
+| Touch targets ≥ 48 dp (44 pt on iOS) | `MaterialTapTargetSize.padded`, `minimumSize: Size(48, 48)` | `.frame(minWidth: 44, minHeight: 44)` + `.contentShape` | `Modifier.minimumInteractiveComponentSize()` |
+| System text at 130 % with nothing clipped or overflowing | never fix heights around text; test with `textScaler: TextScaler.linear(1.3)` | Dynamic Type styles, no fixed frames; preview at `.accessibility1` | `sp` for text, no fixed heights; preview `fontScale = 1.3f` |
+| Contrast AA | same token pairs as web, checked with `sumi-design` `contrast.mjs` in light and dark | | |
+| Reduce motion | `MediaQuery.disableAnimationsOf(context)` → instant transitions | `@Environment(\.accessibilityReduceMotion)` | read `Settings.Global.ANIMATOR_DURATION_SCALE` (0 = off) and skip the animation |
+| Changes are announced | `SemanticsService.announce` or a live region (`Semantics(liveRegion: true)`) | `AccessibilityNotification.Announcement` | `Modifier.semantics { liveRegion = LiveRegionMode.Polite }` |
+
+- Reading order follows visual order; group a card into one element when its parts mean one thing ("Peso, 82,4 kg, hace 2 horas").
+- Custom gestures (swipe to delete, long press) have a visible alternative or a custom accessibility action.
+- Charts and graphs get a text summary as their label; decorative images are excluded from semantics.
+- **Evidence**: a widget/UI test per new screen that pumps it at text scale 1.3 and asserts no overflow (Flutter: no `FlutterError` for RenderFlex overflow) plus a semantics check (`find.bySemanticsLabel`, `meetsGuideline(androidTapTargetGuideline)`, `labeledTapTargetGuideline`, `textContrastGuideline`); then a TalkBack or VoiceOver pass on a device for new widgets.
+
 ## Slop tells
 
 - `aria-label` on everything, often duplicating visible text or contradicting it.
@@ -83,4 +101,4 @@ Accessibility is part of "done", not a later audit. Native HTML gets you most of
 - [ ] axe clean (0 serious/critical) on affected views — evidence recorded.
 - [ ] Full keyboard path works; focus visible, logical, never lost or obscured.
 - [ ] Contrast verified for all new color pairs in all themes.
-- [ ] Reduced motion, 200% zoom and 320px reflow checked.
+- [ ] Reduced motion, 200% zoom and 320px reflow checked (web) — or, on mobile, the mobile section's evidence recorded.

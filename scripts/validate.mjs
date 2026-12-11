@@ -106,6 +106,14 @@ for (const f of walk(join(root, 'plugins')).filter((x) => x.endsWith('.md'))) {
     else if (!existsSync(target)) errors.push(`${f}: broken reference ${m[1]}`);
   }
 }
+// Every stack the installer accepts has its pack, and every install check in CI installs every stack.
+const { STACKS } = await import('../bin/sumitsubo.mjs');
+for (const s of STACKS) if (!mk?.plugins?.some((p) => p.name === `sumi-${s}`)) errors.push(`stack "${s}" in bin/sumitsubo.mjs has no sumi-${s} plugin in marketplace.json`);
+for (const wf of ['checks.yml', 'release.yml']) {
+  const list = readFileSync(join(root, '.github/workflows', wf), 'utf8').match(/--stack ([\w,]+)/)?.[1]?.split(',') ?? [];
+  const missing = STACKS.filter((s) => !list.includes(s));
+  if (missing.length) errors.push(`.github/workflows/${wf}: install check misses --stack ${missing.join(',')}`);
+}
 // The npm installer, the marketplace and the managed CLAUDE.md block move together.
 const pkg = json(join(root, 'package.json'));
 if (pkg && pkg.version !== mk?.metadata?.version) errors.push(`package.json ${pkg.version} != marketplace ${mk?.metadata?.version}`);

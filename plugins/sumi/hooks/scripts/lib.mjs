@@ -16,6 +16,20 @@ export function projectRoot(input) {
   return process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd();
 }
 
+// "web" or "mobile". `platform` in .sumi/config.json wins (any value other than
+// "web", e.g. "flutter-android-ios" or "ios", means mobile); otherwise a Flutter
+// stack or a pubspec.yaml that depends on the Flutter SDK means mobile.
+export function platformOf(root, config = {}) {
+  const p = String(config.platform ?? '').trim().toLowerCase();
+  if (p) return p === 'web' ? 'web' : 'mobile';
+  if ([].concat(config.stack ?? []).includes('flutter')) return 'mobile';
+  try {
+    return /^\s+sdk:\s*flutter\b/m.test(readFileSync(join(root, 'pubspec.yaml'), 'utf8')) ? 'mobile' : 'web';
+  } catch {
+    return 'web';
+  }
+}
+
 export function loadConfig(root) {
   const file = join(root, '.sumi', 'config.json');
   if (!existsSync(file)) return null;

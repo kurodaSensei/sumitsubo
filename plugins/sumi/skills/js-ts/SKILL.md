@@ -1,6 +1,6 @@
 ---
 name: js-ts
-description: JavaScript and TypeScript standards for browser and Node code — strict TypeScript, modules, async and fetch patterns with cancellation and errors, DOM and events, Web Components for framework-less sites, security (XSS, secrets), runtime validation and linting. Use when writing or reviewing *.js, *.ts, *.mjs, scripts inside templates, Web Components, or tooling config (tsconfig, eslint.config.*).
+description: JavaScript and TypeScript standards for browser and Node code — strict TypeScript, modules, async and fetch patterns with cancellation and errors, DOM and events, Web Components for framework-less sites, security (XSS, secrets), runtime validation and linting. Use when writing or reviewing *.js, *.ts, *.mjs, scripts inside templates, Web Components, or tooling config (tsconfig, eslint.config.*). Web only: do not use in Flutter or native mobile projects (Dart, Swift, Kotlin, pubspec.yaml).
 ---
 
 # JavaScript & TypeScript

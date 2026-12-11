@@ -18,6 +18,7 @@ import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { STACKS } from '../bin/sumitsubo.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const argv = process.argv.slice(2);
@@ -44,7 +45,7 @@ const sandbox = join(stage, '.profile');
 const cache = join(sandbox, 'plugins', 'cache', 'sumitsubo');
 if (!existsSync(cache)) {
   console.error('Installing companions into a sandbox profile (once)…');
-  const r = spawnSync(process.execPath, [join(root, 'bin/sumitsubo.mjs'), '--sandbox', sandbox, '--from', root, '--stack', 'nuxt,react,shopify,wordpress'], { stdio: ['ignore', 2, 2] });
+  const r = spawnSync(process.execPath, [join(root, 'bin/sumitsubo.mjs'), '--sandbox', sandbox, '--from', root, '--stack', STACKS.join(',')], { stdio: ['ignore', 2, 2] });
   if (r.status !== 0) process.exit(r.status ?? 1);
 }
 function dirOf(name) {

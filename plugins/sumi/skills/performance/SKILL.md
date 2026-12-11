@@ -1,6 +1,6 @@
 ---
 name: performance
-description: Web performance with Core Web Vitals as acceptance criteria — budgets, LCP, INP and CLS playbooks, images, fonts, JavaScript and third-party cost, caching and delivery, rendering strategy, and how to measure (lab and field) with evidence. Use when building pages or components, adding dependencies, scripts, images or fonts, choosing rendering strategy, or when something is slow. Framework-agnostic baseline: when a stack pack skill (nuxt-data-ssr, react-performance, shopify-performance-a11y, wp-performance-audit) applies, use it for stack specifics.
+description: Web performance with Core Web Vitals as acceptance criteria — budgets, LCP, INP and CLS playbooks, images, fonts, JavaScript and third-party cost, caching and delivery, rendering strategy, and how to measure (lab and field) with evidence. Use when building pages or components, adding dependencies, scripts, images or fonts, choosing rendering strategy, or when something is slow. Has a mobile section for Flutter and native apps (release builds on a low-end Android, jank, startup, work in build). Framework-agnostic baseline: when a stack pack skill (nuxt-data-ssr, react-performance, shopify-performance-a11y, wp-performance-audit) applies, use it for stack specifics.
 ---
 
 # Performance — Core Web Vitals as Requirements
@@ -66,6 +66,18 @@ Check the cost before adding (bundlephobia / `pkg-size`, or the bundle analyzer)
 - **Bundles**: the framework's analyzer (`nuxi analyze`, `@next/bundle-analyzer`, `vite-bundle-visualizer`).
 - **Interactions**: Chrome DevTools Performance panel with CPU 4× throttling for INP debugging.
 
+## Mobile apps (Flutter, SwiftUI, Compose)
+
+On a mobile project Core Web Vitals and the evidence script do not apply. The bar is: **no visible jank on the low-end Android reference device in a release build**, named in the project (`CLAUDE.md` or `.sumi/config.json`). Debug builds lie: Flutter debug runs JIT with asserts, so profile in `--profile` and judge in `--release`.
+
+- Nothing heavy in `build()` / view bodies / composables: no parsing, sorting, date formatting of long lists or I/O there. Compute once in state and pass results down.
+- Lists are lazy (`ListView.builder`, `LazyVStack`, `LazyColumn`) with stable keys; no `shrinkWrap: true` inside scroll views for long content.
+- Rebuild only what changed: split widgets so a ticking value does not rebuild the screen; `const` constructors in Flutter; stable parameters in Compose; small `@Observable` surfaces in SwiftUI.
+- Images decoded at display size (`cacheWidth`/`cacheHeight`, thumbnails); no full-resolution photos in lists.
+- Startup: defer work that the first screen does not need; open the database once.
+- Animations on transform and opacity; avoid `saveLayer`-heavy effects (`Opacity` over large subtrees, blurs) on low-end devices.
+- **Evidence**: frame timings from a `--profile` run (Flutter DevTools performance overlay, Android Studio profiler, Instruments) on the reference device, or a written note of the manual pass in `--release` with the device and OS version. App size from `flutter build apk --analyze-size` (or the store report) when dependencies change.
+
 ## Slop tells
 
 - Lazy-loading the hero image; `loading="lazy"` on everything.
@@ -79,4 +91,4 @@ Check the cost before adding (bundlephobia / `pkg-size`, or the bundle analyzer)
 - [ ] LCP element identified and prioritized; images sized, modern formats, dimensions set.
 - [ ] No new render-blocking resources; new third parties deferred or justified.
 - [ ] JS added for the feature measured; budget respected or exception justified.
-- [ ] Lighthouse mobile numbers before/after recorded as evidence.
+- [ ] Lighthouse mobile numbers before/after recorded as evidence (web), or the mobile section's evidence (mobile).
