@@ -13,8 +13,12 @@ const abs = resolve(projectRoot(input), filePath);
 // Guard the checkout that holds the file (main or a worktree), whatever the session's cwd.
 let dir = dirname(abs);
 while (!existsSync(dir) && dirname(dir) !== dir) dir = dirname(dir);
-const root = repoRoot(dir) ?? projectRoot(input);
-const config = loadConfig(root);
+// A checkout without its own config falls back to the session's: the secret guard still applies there,
+// and the branch guard skips the file because it lies outside the session's project.
+const fileRoot = repoRoot(dir);
+const fileConfig = fileRoot && loadConfig(fileRoot);
+const root = fileConfig ? fileRoot : projectRoot(input);
+const config = fileConfig ?? loadConfig(root);
 if (!config) process.exit(0);
 const rel = relative(root, abs);
 const insideProject = rel && !rel.startsWith('..') && !isAbsolute(rel);

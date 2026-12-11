@@ -162,3 +162,9 @@ test('guard-git allows a commit in a worktree on a feature branch', () => {
   assert.equal(runIn('guard-git.mjs', wt, main, { command: 'git commit -m x' }), 'allow');
   assert.equal(runIn('guard-git.mjs', main, main, { command: 'git commit -m x' }), 'deny');
 });
+test('guard-edit still checks secrets in a file outside the project', () => {
+  const dir = repo({ branch: 'feat/x' });
+  const other = repo({ config: false, branch: 'feat/y' });
+  assert.equal(runIn('guard-edit.mjs', dir, dir, { file_path: join(other, 'a.js'), content: `k="${key}"` }), 'deny');
+  assert.equal(runIn('guard-edit.mjs', dir, dir, { file_path: join(other, 'a.js'), content: 'ok' }), 'allow');
+});
