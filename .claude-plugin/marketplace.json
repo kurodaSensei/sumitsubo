@@ -71,7 +71,7 @@
         "source": "git-subdir",
         "url": "https://github.com/pbakaus/impeccable.git",
         "path": "plugin",
-        "sha": "ebe9c265f416f7f9b83ed424ed5b9bd0d2684536"
+        "sha": "4216d6b1d942f86182a098b63badabaff4019138"
       },
       "category": "companion"
     },
@@ -81,7 +81,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/DietrichGebert/ponytail.git",
-        "sha": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846"
+        "sha": "c01848810e995f356b91dfcf5d1d24fa8c5dda67"
       },
       "category": "companion"
     },
@@ -92,7 +92,7 @@
         "source": "git-subdir",
         "url": "https://github.com/Leonxlnx/taste-skill.git",
         "path": "skills/taste-skill",
-        "sha": "f6b76575f949707b4e3c37cd86cb44b0b98643e8"
+        "sha": "033b4aa63209158a6a8dd90c8a20bc2e782efbca"
       },
       "strict": false,
       "skills": [
@@ -197,7 +197,7 @@
         "source": "git-subdir",
         "url": "https://github.com/obra/superpowers.git",
         "path": "skills/systematic-debugging",
-        "sha": "22f0b463e7a5e579904dd6211a520321035526f7"
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
       },
       "strict": false,
       "skills": [
@@ -212,7 +212,7 @@
         "source": "git-subdir",
         "url": "https://github.com/obra/superpowers.git",
         "path": "skills/test-driven-development",
-        "sha": "22f0b463e7a5e579904dd6211a520321035526f7"
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
       },
       "strict": false,
       "skills": [
@@ -227,7 +227,7 @@
         "source": "git-subdir",
         "url": "https://github.com/obra/superpowers.git",
         "path": "skills/verification-before-completion",
-        "sha": "22f0b463e7a5e579904dd6211a520321035526f7"
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
       },
       "strict": false,
       "skills": [
@@ -242,7 +242,7 @@
         "source": "git-subdir",
         "url": "https://github.com/obra/superpowers.git",
         "path": "skills/using-git-worktrees",
-        "sha": "22f0b463e7a5e579904dd6211a520321035526f7"
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
       },
       "strict": false,
       "skills": [
@@ -257,7 +257,7 @@
         "source": "git-subdir",
         "url": "https://github.com/obra/superpowers.git",
         "path": "skills/receiving-code-review",
-        "sha": "22f0b463e7a5e579904dd6211a520321035526f7"
+        "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
       },
       "strict": false,
       "skills": [
